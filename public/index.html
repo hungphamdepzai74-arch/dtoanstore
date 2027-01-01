@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DtoanStore — DtoanFakeLagV4.2</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">DTOAN<span>STORE</span></a>
+    <nav>
+      <a href="#products">Sản phẩm</a>
+      <a href="#topup">Nạp tiền</a>
+      <button id="openAuth">ĐĂNG NHẬP</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <span class="eyebrow">CHÍNH THỨC • AN TOÀN • 24/7</span>
+        <h1>Mua key và ứng dụng<br><em>DtoanFakeLagV4.2</em></h1>
+        <p>Kho key, nạp thẻ/bank chờ duyệt, quản lý đơn hàng và hỗ trợ trực tiếp.</p>
+        <a class="cta" href="#products">MUA NGAY</a>
+      </div>
+      <div class="hero-card">
+        <span>DTOAN</span>
+        <h2>FakeLag V4.2</h2>
+        <b>1 ngày / 3 ngày / 7 ngày / 30 ngày / Vĩnh viễn</b>
+      </div>
+    </section>
+    <section id="products" class="section">
+      <div class="section-head"><div><span>SẢN PHẨM</span><h2>Phần mềm chính thức</h2></div></div>
+      <div id="productList" class="product-grid"></div>
+    </section>
+    <section id="topup" class="section topup">
+      <div class="topup-info">
+        <span>VÍ DTOANSTORE</span>
+        <h2>Nạp bằng thẻ cào hoặc bank</h2>
+        <p>Giao dịch ở trạng thái chờ duyệt. Khi admin duyệt thành công, số dư sẽ cộng tự động.</p>
+        <div id="paymentInfo" class="payment-info"></div>
+      </div>
+      <div class="topup-tabs">
+        <button class="active" data-tab="card">THẺ CÀO</button>
+        <button data-tab="bank">BANK</button>
+        <form id="topupForm">
+          <select id="topupTelco" hidden>
+            <option value="Viettel">Viettel</option>
+            <option value="Mobifone">Mobifone</option>
+            <option value="Vinaphone">Vinaphone</option>
+          </select>
+          <input id="topupAmount" type="number" min="10000" value="100000" placeholder="Số tiền">
+          <input id="topupSerial" placeholder="Serial thẻ">
+          <input id="topupPin" placeholder="Mã thẻ">
+          <input id="topupNote" placeholder="Nội dung chuyển khoản" hidden>
+          <button type="submit">GỬI YÊU CẦU</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <aside id="authModal" class="modal" hidden>
+    <div class="modal-card">
+      <button class="close" data-close>×</button>
+      <div class="auth-tabs">
+        <button class="active" data-auth="login">ĐĂNG NHẬP</button>
+        <button data-auth="register">ĐĂNG KÝ</button>
+      </div>
+      <form id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Email" required>
+        <input type="password" id="loginPassword" placeholder="Mật khẩu" required>
+        <button type="submit">ĐĂNG NHẬP</button>
+      </form>
+      <form id="registerForm" hidden>
+        <input id="registerName" placeholder="Tên hiển thị" required>
+        <input type="email" id="registerEmail" placeholder="Email" required>
+        <input type="password" id="registerPassword" placeholder="Mật khẩu" required>
+        <div id="strength" class="strength"><i></i><span></span></div>
+        <button type="submit">GỬI MÃ OTP</button>
+      </form>
+      <form id="otpForm" hidden>
+        <input id="otpCode" maxlength="6" placeholder="Nhập mã OTP 6 số" required>
+        <button type="submit">XÁC NHẬN TẠO TÀI KHOẢN</button>
+      </form>
+      <div id="authStatus" class="status"></div>
+    </div>
+  </aside>
+  <aside id="chat" class="chat">
+    <button id="chatToggle">HỖ TRỢ</button>
+    <div class="chat-panel" hidden>
+      <div class="chat-head"><b>Chat hỗ trợ</b><button id="chatClose">×</button></div>
+      <div id="chatMessages"></div>
+      <form id="chatForm"><input id="chatText" placeholder="Nhập tin nhắn"><button>GỬI</button></form>
+    </div>
+  </aside>
+  <script src="/app.js"></script>
+</body>
+</html>

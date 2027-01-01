@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DtoanStore — Admin</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="admin-shell">
+    <section id="adminLogin" class="card">
+      <span class="eyebrow">DTOANSTORE ADMIN</span>
+      <h1>Quản trị hệ thống</h1>
+      <input id="adminUser" placeholder="Tài khoản">
+      <input id="adminPass" type="password" placeholder="Mật khẩu">
+      <button id="adminLoginBtn">ĐĂNG NHẬP</button>
+      <div id="adminLoginStatus" class="status"></div>
+    </section>
+    <section id="adminDashboard" hidden>
+      <aside class="admin-sidebar">
+        <div class="brand">DTOAN<span>STORE</span></div>
+        <button data-admin-tab="users" class="active">Người dùng</button>
+        <button data-admin-tab="topups">Nạp tiền</button>
+        <button data-admin-tab="products">Sản phẩm</button>
+        <button data-admin-tab="orders">Đơn hàng</button>
+        <button data-admin-tab="chats">Chat</button>
+        <button data-admin-tab="settings">Thanh toán</button>
+      </aside>
+      <div class="admin-content">
+        <header><h1 id="adminTitle">Người dùng</h1><button id="adminRefresh">LÀM MỚI</button></header>
+        <div id="adminData"></div>
+      </div>
+    </section>
+  </main>
+  <script src="/admin.js"></script>
+</body>
+</html>
