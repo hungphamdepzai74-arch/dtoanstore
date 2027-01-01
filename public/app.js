@@ -307,7 +307,7 @@ document.querySelectorAll("[data-gate-tab]").forEach((button) => {
     button.classList.add("active");
     const register = button.dataset.gateTab === "register";
     document.querySelector("#gateLoginForm").hidden = register;
-    document.querySelector("#gateRegisterForm").hidden = !register;
+    document.querySelector("#gateRegisterForm").hidden = false;
   };
 });
 

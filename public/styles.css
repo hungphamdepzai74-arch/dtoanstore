@@ -25,6 +25,7 @@
 .auth-gate.hidden{display:none}.auth-gate-card{width:min(430px,94vw);padding:28px;border:1px solid #dbeafe;border-radius:22px;background:rgba(255,255,255,.96);box-shadow:0 24px 70px rgba(37,99,235,.18);text-align:center}
 .auth-gate-card h1{margin:10px 0}.auth-gate-card p{color:#64748b}.auth-gate-tabs{display:grid;grid-template-columns:1fr 1fr;margin:18px 0 12px}.auth-gate-tabs button{height:42px;border:none;border-bottom:2px solid #e2e8f0;background:#fff;font-weight:900}.auth-gate-tabs button.active{border-color:#2563eb;color:#2563eb}
 .auth-gate-card form{display:grid;gap:10px}.auth-gate-card input{height:48px;border:1px solid #cbd5e1;border-radius:10px;padding:0 12px}.auth-gate-card form button{height:48px;border:none;border-radius:10px;background:linear-gradient(90deg,#2563eb,#06b6d4);color:#fff;font-weight:900}
+#gateRegisterForm{margin-top:14px;padding-top:14px;border-top:1px solid #e2e8f0}
 .free-download{display:inline-block;margin:18px 0 0 10px;padding:15px 24px;border:1px solid #2563eb;border-radius:10px;color:#2563eb;text-decoration:none;font-weight:900}
 
 .admin-content header button{height:40px;border:none;border-radius:8px;padding:0 14px;background:#0f172a;color:#fff;font-weight:800}
