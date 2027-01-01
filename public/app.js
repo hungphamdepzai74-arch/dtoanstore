@@ -3,6 +3,25 @@ let topupMethod = "card";
 let otpEmail = "";
 
 async function request(path, options) {
+  if (location.hostname.endsWith(".github.io")) {
+    if (path === "/api/products") {
+      return {
+        products: [{
+          id:"dtoanfakelag-v4-2",
+          name:"DtoanFakeLagV4.2",
+          description:"Phần mềm quản lý key và truy cập ứng dụng Dtoan.",
+          price:99000,
+          active:true,
+          downloadUrl:""
+        }]
+      };
+    }
+    if (path === "/api/store-settings") {
+      return { settings: { bankName:"Chưa cấu hình", bankAccount:"Chưa có", bankOwner:"Chưa có" } };
+    }
+    if (path === "/api/me") throw new Error("Chưa đăng nhập.");
+    throw new Error("Trang GitHub Pages đang ở chế độ demo. Chức năng tài khoản cần backend.");
+  }
   const response = await fetch(path, options);
   const payload = await response.json();
   if (!response.ok) throw new Error(payload.error || "Lỗi máy chủ.");
