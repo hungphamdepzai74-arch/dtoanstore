@@ -3,4 +3,6 @@ store.json
 admin-*.json
 product.json
 settings.json
+admin-cookie.txt
+register-test.json
 node_modules/
