@@ -267,6 +267,114 @@ document.querySelector("#chatForm").onsubmit = async (event) => {
 setInterval(loadChat, 5000);
 meRequest();
 loadProducts();
+
+function localUsers() {
+  try {
+    return JSON.parse(localStorage.getItem("dtoanstore_demo_users") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveLocalUsers(users) {
+  localStorage.setItem("dtoanstore_demo_users", JSON.stringify(users));
+}
+
+function gateStrength(password) {
+  let score = 0;
+  if (password.length >= 8) score++;
+  if (password.length >= 12) score++;
+  if (/[a-z]/.test(password) && /[A-Z]/.test(password)) score++;
+  if (/\d/.test(password)) score++;
+  if (/[^A-Za-z0-9]/.test(password)) score++;
+  return score <= 2 ? ["Yếu","#ef4444",25] : score <= 4 ? ["Trung bình","#f59e0b",60] : ["Mạnh","#22c55e",100];
+}
+
+function openGate() {
+  document.querySelector("#authGate").classList.remove("hidden");
+}
+
+function closeGate(user) {
+  if (user) localStorage.setItem("dtoanstore_demo_session", JSON.stringify(user));
+  document.querySelector("#authGate").classList.add("hidden");
+  me = user || me;
+  if (me) document.querySelector("#openAuth").textContent = me.name.toUpperCase();
+}
+
+document.querySelectorAll("[data-gate-tab]").forEach((button) => {
+  button.onclick = () => {
+    document.querySelectorAll("[data-gate-tab]").forEach((item) => item.classList.remove("active"));
+    button.classList.add("active");
+    const register = button.dataset.gateTab === "register";
+    document.querySelector("#gateLoginForm").hidden = register;
+    document.querySelector("#gateRegisterForm").hidden = !register;
+  };
+});
+
+document.querySelector("#gateRegisterPassword").oninput = (event) => {
+  const [label, color, width] = gateStrength(event.target.value);
+  const strength = document.querySelector("#gateStrength");
+  strength.querySelector("i").style.width = `${width}%`;
+  strength.querySelector("i").style.background = color;
+  strength.querySelector("span").textContent = label;
+};
+
+document.querySelector("#gateRegisterForm").onsubmit = (event) => {
+  event.preventDefault();
+  const name = document.querySelector("#gateName").value.trim();
+  const email = document.querySelector("#gateRegisterEmail").value.trim().toLowerCase();
+  const password = document.querySelector("#gateRegisterPassword").value;
+  const status = document.querySelector("#gateStatus");
+  if (name.length < 2) {
+    status.textContent = "Tên hiển thị quá ngắn.";
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    status.textContent = "Email không hợp lệ.";
+    return;
+  }
+  if (password.length < 8) {
+    status.textContent = "Mật khẩu tối thiểu 8 ký tự.";
+    return;
+  }
+  const users = localUsers();
+  if (users.some((user) => user.email === email)) {
+    status.textContent = "Email đã được đăng ký.";
+    return;
+  }
+  const user = { id: crypto.randomUUID(), name, email, password, verified:true, balance:0 };
+  users.push(user);
+  saveLocalUsers(users);
+  status.textContent = "Đăng ký thành công.";
+  closeGate({ id:user.id, name:user.name, email:user.email, verified:true, balance:0 });
+};
+
+document.querySelector("#gateLoginForm").onsubmit = (event) => {
+  event.preventDefault();
+  const email = document.querySelector("#gateEmail").value.trim().toLowerCase();
+  const password = document.querySelector("#gatePassword").value;
+  const status = document.querySelector("#gateStatus");
+  const user = localUsers().find((item) => item.email === email && item.password === password);
+  if (!user) {
+    status.textContent = "Sai email hoặc mật khẩu.";
+    return;
+  }
+  closeGate({ id:user.id, name:user.name, email:user.email, verified:true, balance:user.balance || 0 });
+};
+
+const savedSession = (() => {
+  try {
+    return JSON.parse(localStorage.getItem("dtoanstore_demo_session") || "null");
+  } catch {
+    return null;
+  }
+})();
+
+if (savedSession) {
+  closeGate(savedSession);
+} else {
+  openGate();
+}
 async function loadStoreSettings() {
   try {
     const result = await request("/api/store-settings");

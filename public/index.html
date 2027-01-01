@@ -7,6 +7,30 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+  <section id="authGate" class="auth-gate">
+    <div class="auth-gate-card">
+      <span class="eyebrow">DTOANSTORE</span>
+      <h1>Chào mừng đến DtoanStore</h1>
+      <p>Đăng nhập để mua key, nạp tiền và tải app miễn phí.</p>
+      <div class="auth-gate-tabs">
+        <button class="active" data-gate-tab="login">ĐĂNG NHẬP</button>
+        <button data-gate-tab="register">ĐĂNG KÝ</button>
+      </div>
+      <form id="gateLoginForm">
+        <input type="email" id="gateEmail" placeholder="Email" required>
+        <input type="password" id="gatePassword" placeholder="Mật khẩu" required>
+        <button type="submit">VÀO DTOANSTORE</button>
+      </form>
+      <form id="gateRegisterForm" hidden>
+        <input id="gateName" placeholder="Tên hiển thị" required>
+        <input type="email" id="gateRegisterEmail" placeholder="Email" required>
+        <input type="password" id="gateRegisterPassword" placeholder="Mật khẩu" required>
+        <div id="gateStrength" class="strength"><i></i><span></span></div>
+        <button type="submit">ĐĂNG KÝ &amp; NHẬN APP FREE</button>
+      </form>
+      <div id="gateStatus" class="status"></div>
+    </div>
+  </section>
   <header class="topbar">
     <a class="brand" href="/">DTOAN<span>STORE</span></a>
     <nav>
@@ -22,6 +46,7 @@
         <h1>Mua key và ứng dụng<br><em>DtoanFakeLagV4.2</em></h1>
         <p>Kho key, nạp thẻ/bank chờ duyệt, quản lý đơn hàng và hỗ trợ trực tiếp.</p>
         <a class="cta" href="#products">MUA NGAY</a>
+        <a class="free-download" href="./DtoanFakeLag_Hotspot_v4.2_Live.exe" download>TẢI APP FREE</a>
       </div>
       <div class="hero-card">
         <span>DTOAN</span>
